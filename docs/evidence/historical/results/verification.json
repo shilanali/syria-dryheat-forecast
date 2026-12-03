@@ -1,0 +1,20 @@
+{
+  "cities": 9,
+  "issued_city_dates": 2997,
+  "forecast_pairs": 89910,
+  "verified_pairs": 85725,
+  "unscored_pairs": 4185,
+  "complete_30_day_city_dates": 2727,
+  "aleppo_july_pairs": 60,
+  "historical_availability_timestamps_verified": false,
+  "observation_date_replay": true,
+  "warning_cutoff_parity": true,
+  "aleppo_both_issues_prefix_parity": true,
+  "prior_files_unchanged": 17984,
+  "november_dashboard_forecasts_verified": 540,
+  "november_max_probability_delta": {
+    "fixed": 9.71445146547012e-17,
+    "rolling": 9.8879238130678e-17
+  },
+  "confusion_and_baseline_counts_checked": true
+}

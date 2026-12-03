@@ -1,0 +1,15 @@
+.mast-inner { flex-wrap: wrap; gap: 8px 20px; padding-block: 10px; }
+.mast-inner nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.mast-inner nav a { display: flex; align-items: center; min-height: 44px; font-weight: 650; }
+.skip-link { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 10px; background: var(--paper); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+.chapter { min-width: 0; }
+#performance h3 { margin-top: 20px; }
+#performance .card h3 { margin-top: 0; }
+#performance .observations .table-wrap { margin-top: 12px; }
+#archive-forecasts .performance-panel, #archive-verify .performance-panel { min-width: 0; }
+@media (max-width: 750px) {
+  .mast-inner nav { order: 1; width: 100%; gap: 0 12px; }
+  .mast-inner nav a { font-size: 13px; }
+  #archive-weather .section-top { flex-wrap: wrap; }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=36.29&latitude=33.51&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:18.632075+00:00",
+    "city": "Damascus",
+    "sha256": "562d730ec4761aade74f56cc6d5346f11673ed1ba9b421615562ee465d45aa2a",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=35.79&latitude=35.52&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:18.758060+00:00",
+    "city": "Latakia",
+    "sha256": "ecc264d42043ad25e9ec3cfd9c6e85c2a2ae14d53921e82d3f9a84c31f27855c",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=36.1&latitude=32.62&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:18.621993+00:00",
+    "city": "Daraa",
+    "sha256": "f265d6d6c5418ca1e37969828c37e019eb8f909be59a8f37d3e1e5a0b25ff785",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=37.16&latitude=36.2&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:19.893248+00:00",
+    "city": "Aleppo",
+    "sha256": "481d8614208bae02f8a7088e2ed4ea3937a7e0223457cac5c0cf225a0e9203c2",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=36.72&latitude=34.73&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:19.702062+00:00",
+    "city": "Homs",
+    "sha256": "510b4f9c420beba64a64822996375dd3cbb9b1715450d50414259796d5f41529",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=40.75&latitude=36.5&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:20.304298+00:00",
+    "city": "Hasakah",
+    "sha256": "f370b8f28e294d5043489350bc62839902f088316ee5609445910dd886d1193e",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=39.01&latitude=35.95&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:20.729792+00:00",
+    "city": "Raqqa",
+    "sha256": "dd90c4bf9acca644176736a4c47bfcac3ed2c3cf6624a144eb5cdbb826db2d9b",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=40.14&latitude=35.34&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:20.830294+00:00",
+    "city": "Deir ez-Zor",
+    "sha256": "843a7fe6df62ebef514ad919862ed97713e5f99362768b0a28490a307a87bbd2",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  },
+  {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CGWETTOP%2CRH2M&community=AG&time-standard=LST&format=JSON&longitude=36.57&latitude=32.71&start=20251202&end=20261201",
+    "retrieved_utc": "2026-12-02T16:49:21.722291+00:00",
+    "city": "Suwayda",
+    "sha256": "7767007e7da5563aea830096ad12785c1dd33c099184fe0383695db849069928",
+    "data_sources": [
+      "MERRA2",
+      "GEOSIT",
+      "POWER"
+    ],
+    "source": "archived original NASA POWER response"
+  }
+]

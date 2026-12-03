@@ -1,0 +1,55 @@
+city,month,reference,threshold_mm,valid_days,dry_pass_days,heat_pass_days,events
+Aleppo,6,fixed,3.799999999999996,30,11,2,2
+Aleppo,7,fixed,0.0499999999999911,31,0,2,0
+Aleppo,8,fixed,0.0599999999999928,31,0,6,0
+Damascus,6,fixed,0.16,30,11,2,2
+Damascus,7,fixed,0.0,31,31,0,0
+Damascus,8,fixed,0.0,31,16,6,5
+Daraa,6,fixed,0.0399999999999964,30,11,0,0
+Daraa,7,fixed,0.0,31,31,0,0
+Daraa,8,fixed,0.0,31,31,8,8
+Deir ez-Zor,6,fixed,0.02,30,0,0,0
+Deir ez-Zor,7,fixed,0.0,31,14,0,0
+Deir ez-Zor,8,fixed,0.0,31,0,2,0
+Hasakah,6,fixed,0.8775000000000035,30,3,0,0
+Hasakah,7,fixed,0.0,31,14,0,0
+Hasakah,8,fixed,0.0,31,0,4,0
+Homs,6,fixed,0.38,30,11,3,3
+Homs,7,fixed,0.0,31,31,1,1
+Homs,8,fixed,0.0,31,16,6,6
+Latakia,6,fixed,1.93,30,0,1,0
+Latakia,7,fixed,0.01,31,0,3,0
+Latakia,8,fixed,0.0299999999999902,31,0,7,0
+Raqqa,6,fixed,0.3150000000000026,30,0,1,0
+Raqqa,7,fixed,0.0100000000000071,31,19,2,2
+Raqqa,8,fixed,0.0,31,27,6,6
+Suwayda,6,fixed,0.01,30,27,5,5
+Suwayda,7,fixed,0.0,31,31,0,0
+Suwayda,8,fixed,0.0,31,31,6,6
+Aleppo,6,rolling,3.3800000000000003,30,11,0,0
+Aleppo,7,rolling,0.13,31,2,2,0
+Aleppo,8,rolling,0.0550000000000003,31,0,0,0
+Damascus,6,rolling,0.04,30,11,0,0
+Damascus,7,rolling,0.0,31,31,0,0
+Damascus,8,rolling,0.0,31,16,1,1
+Daraa,6,rolling,0.0500000000000035,30,11,0,0
+Daraa,7,rolling,0.0,31,31,0,0
+Daraa,8,rolling,0.0,31,31,4,4
+Deir ez-Zor,6,rolling,0.3624999999999964,30,3,0,0
+Deir ez-Zor,7,rolling,0.0,31,14,0,0
+Deir ez-Zor,8,rolling,0.0,31,0,0,0
+Hasakah,6,rolling,0.3200000000000142,30,0,0,0
+Hasakah,7,rolling,0.0,31,14,0,0
+Hasakah,8,rolling,0.0,31,0,1,0
+Homs,6,rolling,0.1499999999999964,30,11,0,0
+Homs,7,rolling,0.0,31,31,1,1
+Homs,8,rolling,0.0,31,16,4,4
+Latakia,6,rolling,6.204999999999986,30,9,0,0
+Latakia,7,rolling,0.9924999999999856,31,9,1,1
+Latakia,8,rolling,0.5574999999999858,31,8,4,2
+Raqqa,6,rolling,0.8600000000000106,30,8,0,0
+Raqqa,7,rolling,0.0,31,18,2,2
+Raqqa,8,rolling,0.0100000000000106,31,27,1,1
+Suwayda,6,rolling,0.0,30,27,0,0
+Suwayda,7,rolling,0.0,31,31,0,0
+Suwayda,8,rolling,0.0,31,31,2,2
