@@ -1,0 +1,9 @@
+{
+  "source": "nasa_power_clean.csv",
+  "source_sha256": "d06b0ae91cc0db8273f72778fefa759e7487110d9e0b20a0891b78f325d2156c",
+  "observations_sha256": "c399f9224305c12148b27669ff63481f7ef83bb9cdab985b396dd5031af1c3c0",
+  "first_date": "2025-01-01",
+  "last_date": "2025-12-31",
+  "rows": 3285,
+  "note": "Unaltered trailing daily team observations; no NASA request."
+}

@@ -1,0 +1,99 @@
+{
+  "model_id": "team-fixed-2000-2020-direct-v1",
+  "input_sha256": {
+    "features_table.csv": "36cbf98e66d8e0e9ba964e616ccb7b971c2d2d20b4c98325c7e0b24cfeee47f8",
+    "nasa_power_clean.csv": "d06b0ae91cc0db8273f72778fefa759e7487110d9e0b20a0891b78f325d2156c"
+  },
+  "versions": {
+    "python": "3.13.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.6.1",
+    "xgboost": "3.0.2",
+    "joblib": "1.5.1"
+  },
+  "phases": {
+    "train": [
+      "2000-01-01",
+      "2021-01-01"
+    ],
+    "calibration": [
+      "2021-01-01",
+      "2022-01-01"
+    ],
+    "selection": [
+      "2022-01-01",
+      "2023-01-01"
+    ],
+    "replay": [
+      "2023-01-01",
+      "2026-01-01"
+    ]
+  },
+  "xgb_parameters": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.15,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "eval_metric": "aucpr",
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": 4,
+    "verbosity": 0
+  },
+  "features": [
+    "city",
+    "doy_sin",
+    "doy_cos",
+    "rain_sum_7d",
+    "rain_sum_14d",
+    "rain_sum_30d",
+    "rain_sum_60d",
+    "rain_sum_90d",
+    "rain_lag1d_mm",
+    "rain_lag3d_mm",
+    "rain_lag7d_mm",
+    "tmax_mean_7d",
+    "tmax_mean_30d",
+    "tmax_lag1d_c",
+    "tmax_lag3d_c",
+    "tmax_lag7d_c",
+    "rain_anomaly_30d_mm",
+    "tmax_anomaly_7d_c",
+    "soil_anomaly_7d",
+    "soil_mean_7d",
+    "soil_mean_30d",
+    "hot_days_7d",
+    "hot_days_30d",
+    "dry_days_30d",
+    "dry_spell_now_days",
+    "risk_today"
+  ],
+  "parity": {
+    "rows": 83862,
+    "cities": 9,
+    "predictors": 26,
+    "day30_label_mismatches": 0,
+    "risk_today_mismatches": 0,
+    "max_abs_numeric_difference": 5.684341886080802e-14
+  },
+  "frozen_bundle_sha256": "acfc5eaa6b41b326292c0d298653926d6a58badc04f2a6b12dec4ba2afff2452",
+  "max_sigmoid_independent_probability_delta": 0.0007223544438376694,
+  "original_sigmoid_independent_probability_delta": 3.476606301877627e-05,
+  "serialized_replay_score_parity": true,
+  "fixture_issue_date": "2025-12-31",
+  "fixture_predictions": 270,
+  "replay_predictions": 287820,
+  "matched_original_day30_keys_labels": true,
+  "outputs_sha256": {
+    "fit_cohorts.csv": "34d08f4678e79818ad0767b48a001b59401928ff9c6c81a524d2ea3df6515cc3",
+    "historical_reference_2000_2020.csv": "58ecce880be596f3b2be79dcbda47525c9a24a2c1d4996923452e9fde8989cf5",
+    "matched_day30_comparison.csv": "514d3d0a1b169557d15204fd550fbbc9feb7bd88c0f336a0756b1c75dee205c0",
+    "metrics_by_lead.csv": "b95feb27c4114c04845ffd64800b8780dee6013c9fb6804ceb021f47e97fb74a",
+    "nine_city_270_forecast_fixture.csv": "4f7d694d48dd00b838456ffd8e6fda769f9c388740adb9e180b8bdddcbdc38f2",
+    "replay_predictions.csv.gz": "c2d4d5e076760741db75509101bb0ada8465e408eb5315a80ae66f4af91ab6b5",
+    "team_direct_1_to_30.joblib": "acfc5eaa6b41b326292c0d298653926d6a58badc04f2a6b12dec4ba2afff2452"
+  }
+}

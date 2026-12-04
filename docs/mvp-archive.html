@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore archived hot-and-dry forecasts and historical weather observations for nine Syrian cities.">
+  <title>Syria DryHeat | Archived Forecast</title>
+  <link rel="stylesheet" href="mvp.css?v=seasonal-mvp">
+  <script defer src="forecast-data.js"></script>
+  <script defer src="seasonal-weather-data.js"></script>
+  <script defer src="mvp-archive.js?v=seasonal-mvp"></script>
+</head>
+<body>
+  <a class="skip" href="#forecast" data-copy="skip">Skip to forecast</a>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a href="#" class="brand"><span class="sun" aria-hidden="true">☼</span> <b>Syria DryHeat</b></a>
+      <nav aria-label="Site sections" data-label="navigation">
+        <a href="#forecast" data-copy="forecast">Future Risk</a>
+        <a href="#weather" data-copy="weather">Historical Weather</a>
+        <a href="#insights" data-copy="insights">Agricultural Insights</a>
+      </nav>
+      <button id="language" type="button" lang="ar">العربية</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="archive-tag" data-copy="archived">Archived forecast</p>
+        <h1 id="title" data-copy="title">Syria DryHeat Forecast</h1>
+        <p data-copy="intro">Explore daily chances of hot and dry conditions across nine Syrian cities.</p>
+      </div>
+      <dl class="issue">
+        <div><dt data-copy="issue">Issued</dt><dd id="issue">29 Nov 2026</dd></div>
+        <div><dt data-copy="window">Forecast dates</dt><dd id="range">30 Nov – 29 Dec 2026</dd></div>
+      </dl>
+    </section>
+    <noscript><p class="message" lang="en">Enable JavaScript to explore the archived forecast and weather graphs.</p></noscript>
+    <p class="message" id="load-error" data-copy="error" hidden>The archived data could not be loaded. Reload with the site files together.</p>
+    <section id="forecast" class="section" aria-labelledby="forecast-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="forecast-title" data-copy="outlook">Future Risk · 30-day outlook</h2>
+        <label class="field"><span data-copy="city">City</span><select id="city"></select></label>
+      </div>
+      <div class="forecast-grid">
+        <div class="panel calendar-panel">
+          <div class="panel-head">
+            <h3 id="calendar-title">Aleppo</h3>
+            <span class="legend"><i aria-hidden="true"></i><span data-copy="warning">Model warning</span></span>
+          </div>
+          <p class="muted" data-copy="calendarHelp">Select a date for details.</p>
+          <div class="calendar" id="calendar"></div>
+        </div>
+        <aside class="forecast-side">
+          <div class="panel warning-panel">
+            <h3 data-copy="summary">Warning summary</h3>
+            <div id="summary" aria-live="polite"></div>
+          </div>
+          <div class="panel detail" id="detail" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="weather" class="section" aria-labelledby="weather-title">
+      <div class="section-head">
+        <h2 id="weather-title" data-copy="weather">Historical Weather</h2>
+        <label class="field"><span data-copy="city">City</span><select id="weather-city"></select></label>
+      </div>
+      <p class="muted" id="weather-note" aria-live="polite"></p>
+      <p class="muted" data-copy="regional">NASA POWER provides regional gridded estimates. Conditions measured on a farm may differ.</p>
+      <div class="weather-grid" id="weather-essentials"></div>
+      <details class="panel observations" id="advanced">
+        <summary data-copy="advanced">Advanced indicators</summary>
+        <div class="weather-grid" id="weather-advanced"></div>
+      </details>
+      <details class="panel observations">
+        <summary data-copy="values">Daily values and data coverage</summary>
+        <p class="muted weather-source" data-copy="coverageNote">Dates use NASA POWER local solar time. The December 2 archive supplies temperature, rainfall, surface wetness, and humidity. A separate NASA POWER retrieval supplies the other inputs. Each series retains its own gaps.</p>
+        <div id="coverage-table" class="table-wrap" tabindex="0" role="region" aria-label="Coverage by indicator" data-label="coverage"></div>
+        <div id="obs-table" class="table-wrap" tabindex="0" role="region" aria-label="Daily values and data coverage" data-label="values"></div>
+        <p class="muted weather-source"><a id="weather-source" data-copy="sourceLink">Original city request</a> · <a id="supplement-source" data-copy="supplementLink">Supplemental city request</a> · <a href="https://power.larc.nasa.gov/docs/methodology/data/sources_hydrology/" data-copy="soilGuide">NASA POWER units and soil wetness</a> · <a href="https://www.fao.org/4/X0490e/x0490e08.htm" data-copy="fao">FAO-56 method</a></p>
+      </details>
+    </section>
+    <section id="insights" class="section" aria-labelledby="insights-title">
+      <div class="section-head">
+        <h2 id="insights-title" data-copy="insights">Agricultural Insights</h2>
+      </div>
+      <p class="muted" id="insights-note"></p>
+      <div class="weather-grid insights-grid" id="insight-cards"></div>
+    </section>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title" data-copy="about">About</h2>
+      <div class="about-grid">
+        <article class="panel"><h3 data-copy="meaningTitle">What the model estimates</h3><p data-copy="meaning">A hot-and-dry day meets both local monthly thresholds from the fixed 2000–2005 climate reference. Maximum temperature reaches at least the 90th percentile and trailing 30-day rainfall is at or below the 25th percentile. A model warning marks a probability that reaches its saved cutoff for that forecast day.</p></article>
+        <article class="panel"><h3 data-copy="limitsTitle">Data and limitations</h3><p data-copy="limits">This research replay uses gridded NASA POWER observations. Its issue date is the observation cutoff, and historical publication times are unknown. The forecast has no independent operational validation or live alert delivery. It estimates seasonal heat and dryness. Agricultural drought requires separate evidence.</p>
+          <a href="research-archive.html" data-copy="research">Research archive and evidence (English)</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><b>Syria DryHeat</b><span data-copy="footer">Research prototype · Archived snapshot</span></div></footer>
+</body>
+</html>
