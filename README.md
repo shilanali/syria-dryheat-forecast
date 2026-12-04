@@ -24,7 +24,7 @@ SDG 13 (Climate Action), SDG 2 (Zero Hunger), SDG 6 (Clean Water and Sanitation)
 - MHD Moumen Owdeh
 - Rama Albasha
 - Ahmad Al-Kharrat
-- Eman Aboud
+- Eman Abboud
 
 
 
