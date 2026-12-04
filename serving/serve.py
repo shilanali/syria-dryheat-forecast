@@ -30,7 +30,9 @@ DEFAULT_OUTPUT = ROOT.parent / "docs/latest-forecast.json"
 LEADS = list(range(1, 31))
 MODEL = "team-fixed-2000-2020-direct-v1"
 RAW_TOLERANCE = 5e-8  # CSV saves the XGBoost float32 raw scores as decimal strings.
-CALIBRATED_TOLERANCE = 1e-12
+# The Linux x64 runner differed from the saved macOS ARM fixture by at most 2.71e-9.
+# This absolute tolerance applies only to calibrated scores. F1 flags must match exactly.
+CALIBRATED_TOLERANCE = 1e-8
 
 
 def digest(path):
@@ -142,17 +144,17 @@ def infer(bundle, reference, rows, today):
 def verify_fixture(bundle, reference, manifest):
     provenance = json.loads((CONTEXT.parent / "provenance.json").read_text())
     require_hash(CONTEXT, provenance["observations_sha256"])
-    expected = pd.read_csv(FROZEN / FIXTURE, parse_dates=["date", "target_date"])
+    expected = pd.read_csv(FROZEN / FIXTURE, parse_dates=["date", "target_date"],
+                           float_precision="round_trip")
     rows = pd.read_csv(CONTEXT, parse_dates=["date"], float_precision="round_trip")
     issue = pd.Timestamp(manifest["fixture_issue_date"])
     selected, actual = infer(bundle, reference, rows, issue + pd.Timedelta(days=1))
     if selected != issue or len(actual) != manifest["fixture_predictions"]:
         raise ValueError("Fixture issue date or row count differs from the manifest")
-    keys = ["city", "date", "lead", "target_date", "alert_f1"]
-    pd.testing.assert_frame_equal(actual[keys], expected[keys])
+    exact = ["city", "date", "lead", "target_date", "cutoff_f1", "alert_f1"]
+    pd.testing.assert_frame_equal(actual[exact], expected[exact], check_exact=True)
     np.testing.assert_allclose(actual.raw_p, expected.raw_p, atol=RAW_TOLERANCE, rtol=0)
     np.testing.assert_allclose(actual.p, expected.p, atol=CALIBRATED_TOLERANCE, rtol=0)
-    np.testing.assert_allclose(actual.cutoff_f1, expected.cutoff_f1, atol=1e-15, rtol=0)
     logging.info("Fixture verified: %s rows; max raw delta %.3g, calibrated delta %.3g; every F1 flag matched",
                  len(actual), np.max(abs(actual.raw_p - expected.raw_p)), np.max(abs(actual.p - expected.p)))
     return issue, actual, rows
