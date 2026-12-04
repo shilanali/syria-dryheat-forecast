@@ -3,155 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Archived 30-day hot-and-dry forecast research demonstration for nine cities in Syria.">
-  <title>Syria DryHeat | Forecast &amp; Verification</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Explore hot-and-dry research forecasts and historical weather observations for nine Syrian cities.">
+  <title>Syria DryHeat Forecast</title>
+  <link rel="stylesheet" href="mvp.css?v=seasonal-mvp">
   <script defer src="forecast-data.js"></script>
-  <script defer src="dashboard.js"></script>
-  <link rel="stylesheet" href="historical.css">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="data.js"></script>
-  <script defer src="historical.js"></script>
+  <script defer src="seasonal-weather-data.js"></script>
+  <script defer src="mvp.js?v=frozen-team-v1"></script>
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to content</a>
+  <a class="skip" href="#forecast" data-copy="skip">Skip to forecast</a>
   <header class="masthead">
     <div class="shell mast-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">☼</span> DryHeat <span> / Syria</span></a>
-      <nav aria-label="Site sections"><a href="#forecast">30-Day Forecast</a><a href="#historical-weather">Historical Weather</a><a href="#archive-verify">Forecast Verification</a><a href="#performance">Model Performance</a><a href="#about">About / Limitations</a></nav>
-      <span class="prototype"><i></i> Research prototype</span>
+      <a href="#" class="brand"><span class="sun" aria-hidden="true">☼</span> <b>Syria DryHeat</b></a>
+      <nav aria-label="Site sections" data-label="navigation">
+        <a href="#forecast" data-copy="forecast">Future Risk</a>
+        <a href="#weather" data-copy="weather">Historical Weather</a>
+        <a href="#insights" data-copy="insights">Agricultural Insights</a>
+      </nav>
+      <button id="language" type="button" lang="ar">العربية</button>
     </div>
   </header>
-  <main class="shell" id="top" tabindex="-1">
-<section class="hero" aria-labelledby="title">
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">NASA POWER · ARCHIVED FORECAST</p>
-        <h1 id="title">Syria DryHeat<br>Forecast</h1>
-        <p class="hero-copy">Daily hot-and-dry probabilities across nine Syrian cities, for 30 days after the archived observation cutoff. Explore the 2026 replay and its verified outcomes below.</p>
+        <p class="archive-tag" id="forecast-status" data-copy="archived">Archived forecast</p>
+        <h1 id="title" data-copy="title">Syria DryHeat Forecast</h1>
+        <p data-copy="intro">Explore daily chances of hot and dry conditions across nine Syrian cities.</p>
       </div>
-      <dl class="hero-stats">
-        <div><dt>Forecast issue</dt><dd id="hero-issue">29 Nov 2026</dd></div>
-        <div><dt>Target window</dt><dd id="hero-range">30 Nov – 29 Dec</dd></div>
-        <div><dt>Covered locations</dt><dd>9 cities</dd></div>
+      <dl class="issue">
+        <div><dt id="issue-label" data-copy="issue">Issued</dt><dd id="issue">—</dd></div>
+        <div><dt data-copy="window">Forecast dates</dt><dd id="range">—</dd></div>
       </dl>
-    </section><noscript><p class="notice">Enable JavaScript to explore both dashboards. Performance and limitations are available below.</p></noscript>
-<p id="load-error" class="notice" hidden>The verified forecast data could not be loaded. Keep all hosting files together and reload.</p><section id="forecast" class="forecast" aria-labelledby="forecast-title">
-      <div class="section-top">
-        <div><p class="eyebrow">FORECAST EXPLORER</p><h2 id="forecast-title">30-day outlook</h2></div>
-        <button id="all-cities" type="button" class="outline" aria-pressed="false">All-city calendar</button>
+      <p class="muted" id="freshness" role="status"></p>
+    </section>
+    <noscript><p class="message" lang="en">Enable JavaScript to explore the archived forecast and weather graphs.</p></noscript>
+    <p class="message" id="load-error" data-copy="error" hidden>The archived data could not be loaded. Reload with the site files together.</p>
+    <section id="forecast" class="section" aria-labelledby="forecast-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="forecast-title" data-copy="outlook">Future Risk · 30-day outlook</h2>
+        <label class="field"><span data-copy="city">City</span><select id="city"></select></label>
       </div>
-      <div class="controls">
-        <label class="field">City<select id="city"></select></label>
-        <fieldset><legend>Climate reference</legend>
-          <div class="segments">
-            <label><input type="radio" name="mode" value="fixed" checked><span>Fixed benchmark</span></label>
-            <label><input type="radio" name="mode" value="rolling"><span>Rolling 10-year candidate</span></label>
-            <label><input type="radio" name="mode" value="compare"><span>Side by side</span></label>
+      <div class="forecast-grid">
+        <div class="panel calendar-panel">
+          <div class="panel-head">
+            <h3 id="calendar-title">Aleppo</h3>
+            <span class="legend"><i aria-hidden="true"></i><span id="warning-label" data-copy="warning">Model warning</span></span>
           </div>
-        </fieldset>
-      </div>
-      <div id="latency" class="notice" role="status"></div>
-      <div class="calendar-panel">
-        <div class="calendar-header">
-          <div><h3 id="calendar-title">Aleppo</h3><p id="reference-note"></p></div>
-          <p class="legend"><span><i class="warning-dot"></i> Warning</span><span><i class="arrived-dot"></i> Date arrived</span></p>
+          <p class="muted" data-copy="calendarHelp">Select a date for details.</p>
+          <p class="muted" data-copy="uncertainty">Days 1–7 show the shorter outlook. Treat days 8–30 as a more tentative outlook.</p>
+          <div class="calendar" id="calendar"></div>
         </div>
-        <p class="subtle calendar-help" id="calendar-help">Select a date to see its thresholds and warning decision.</p>
-        <div id="calendar"></div>
-        <div id="detail" class="detail" aria-live="polite"></div>
+        <aside class="forecast-side">
+          <div class="panel warning-panel">
+            <h3 id="summary-label" data-copy="summary">Warning summary</h3>
+            <div id="summary" aria-live="polite"></div>
+          </div>
+          <div class="panel detail" id="detail" aria-live="polite"></div>
+        </aside>
       </div>
-    </section><section id="weather" class="chapter" aria-labelledby="weather-title">
-      <p class="eyebrow">ISSUE-DATE WEATHER</p>
-      <h2 id="weather-title">Weather at the forecast issue</h2>
-      <p id="weather-note" class="subtle"></p>
-      <div class="chart-grid">
-        <figure><figcaption><h3>Daily maximum temperature</h3><p>Observed °C and the selected local heat cutoffs.</p></figcaption><div id="heat-chart" class="chart"></div></figure>
-        <figure><figcaption><h3>Trailing 30-day rainfall</h3><p>Observed mm and the selected local dry cutoffs.</p></figcaption><div id="rain-chart" class="chart"></div></figure>
+    </section>
+    <section id="weather" class="section" aria-labelledby="weather-title">
+      <div class="section-head">
+        <h2 id="weather-title" data-copy="weather">Historical Weather</h2>
+        <label class="field"><span data-copy="city">City</span><select id="weather-city"></select></label>
       </div>
-      <details class="observations"><summary>View observation and cutoff values</summary><div id="obs-table" class="table-wrap" tabindex="0" role="region" aria-label="Observation values"></div></details>
-    </section><section id="historical-weather" class="chapter" aria-labelledby="archive-title"><p class="eyebrow">2026 ARCHIVE</p><h2 id="archive-title">Historical Weather and Forecast Replay</h2><p>These controls apply to historical weather, the archived forecast table and the verification reference. Verification metrics cover the full archive.</p>  <p class="notice">Historical publication times could not be verified. NASA POWER reports a typical 2–3-day meteorological delay. The selected issue date is the observation cutoff. The forecasts have no independent operational validation.</p>
-  <noscript><p class="notice">Enable JavaScript to view the archive and controls.</p></noscript>
-  <p id="archive-load-error" class="notice" hidden>Keep the archive data file alongside the dashboard and reload.</p>
-  <div class="controls top-controls">
-    <label class="field">City<select id="archive-city"></select></label>
-    <label class="field">Observation-date issue<select id="archive-issue"></select></label>
-    <label class="field">Climate reference<select id="archive-reference"><option value="fixed">Fixed 2000–2005</option><option value="rolling">Rolling 10 years · 2016–2025</option></select></label>
-    <button class="outline" type="button" id="archive-june">Aleppo · 30 June</button>
-    <button class="outline" type="button" id="archive-july">Aleppo · 1 July</button>
-  </div>
-  <section class="chapter" id="archive-weather">
-    <p class="eyebrow">NASA POWER</p><h3>Historical Weather Observations</h3>
-    <div class="section-top"><p id="archive-observation-status" class="subtle"></p>
-      <label class="field">Lookback<select id="archive-window"><option value="30">30 days</option><option value="60">60 days</option><option value="90" selected>90 days</option></select></label></div>
-    <div id="archive-weather-charts" class="chart-grid weather-grid"></div>
-    <details class="observations"><summary>View daily observation values</summary><div id="archive-observation-table" class="table-wrap" tabindex="0" role="region" aria-label="Observation values"></div></details>
-  </section>
-  <section class="chapter" id="archive-forecasts">
-    <p class="eyebrow">SAVED DIRECT XGBOOST MODELS</p><h2>Archived Forecast vs Actual</h2>
-    <p id="archive-forecast-status" class="subtle"></p>
-    <div class="performance-panel">
-      <p class="subtle forecast-key"><span class="flag warned">Warning</span><span class="flag observed">Observed event</span><span class="flag pending">Outcome unavailable</span></p>
-      <div id="archive-forecast-table" class="table-wrap" tabindex="0" role="region" aria-label="Thirty days of forecasts and observed events"></div>
-    </div>
-    <p class="subtle">A compound event requires the target day to meet the local monthly heat cutoff and to have trailing 30-day rainfall at or below the local dry cutoff. These observations describe seasonal hot-and-dry conditions. They do not establish agricultural drought.</p>
-  </section>
-</section>
-  <section class="chapter" id="archive-verify">
-    <p class="eyebrow">COMPLETE OUTCOMES ONLY</p><h2>Forecast Verification</h2>
-    <p class="subtle"><a href="#historical-weather">Change archive controls</a> · Outcomes through 29 November 2026 · <span id="archive-pair-count"></span> verified city–issue–lead pairs.</p>
-    <p class="subtle">Evaluation filters apply to the full 2026 archive. To score both models against the same event, select an observed-label definition. Confidence scores and warning cutoffs come from the original saved models.</p>
-    <div class="controls">
-      <label class="field">Observed label<select id="archive-label"><option value="own">Selected forecast reference</option><option value="fixed">Fixed 2000–2005</option><option value="rolling">Rolling 10 years</option></select></label>
-      <label class="field">Group results by<select id="archive-group"><option value="overall">Overall</option><option value="lead">Forecast lead</option><option value="city">City</option><option value="month">Target month</option><option value="season">Target season</option></select></label>
-      <label class="field">Baseline warning rule<select id="archive-policy"><option value="matched model alerts by lead">Match model warnings per lead</option><option value="0.5 cutoff">Fixed 0.5 cutoff</option></select></label>
-    </div>
-    <div class="performance-panel"><div id="archive-metric-table" class="table-wrap" tabindex="0" role="region" aria-label="Verification metrics and confusion counts"></div>
-      <p class="subtle">Climatology uses the historical city/month event frequency. Persistence uses the event on the issue observation date. Dashes indicate undefined metrics. The baselines’ matched workloads are retrospective. Cross-label Brier scores are descriptive because the model probabilities refer to other event definitions.</p>
-    </div>
-    <p class="subtle"><a href="evidence/historical/REPORT.md">Technical report</a> · <a href="evidence/historical/results/metrics.csv">Metrics CSV</a> · <a href="evidence/historical/results/aleppo_july_assumed_latency.csv">Aleppo 2–3-day assumed-lag replay</a></p>
-  </section>
-
-<section id="performance" class="chapter" aria-labelledby="performance-title">
-<p class="eyebrow">2026 ARCHIVE</p><h2 id="performance-title">Model Performance</h2>
-<p>Outcomes through 29 November 2026 cover <strong>85,725 verified city–issue–lead pairs</strong> across nine cities. A target day can contribute at multiple leads. The cohort with all 30 outcomes present contains 81,810 pairs.</p>
-<div class="context-grid">
-<article class="card"><h3>Fixed benchmark · 2000–2005</h3><p><strong>1,094 of 2,505 events caught (43.7% recall)</strong>. Of 8,264 warnings, 1,094 were hits (13.2% precision). Average precision was 0.1572, against 0.0473 for climatology and 0.0393 for persistence.</p></article>
-<article class="card"><h3>Rolling candidate · 2016–2025</h3><p><strong>208 of 741 events caught (28.1% recall)</strong>. Of 7,249 warnings, 208 were hits (2.9% precision). Average precision was 0.0340, against 0.0104 for climatology and 0.0099 for persistence.</p></article>
-</div>
-<h3>Saved warning policies, each scored on its own event definition</h3>
-<p>Baselines match the corresponding model’s warning count at each lead. Recall divides hits by observed events. Precision divides hits by warnings. Average precision (AP), ROC-AUC and Brier use scores; the other metrics use decisions.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Saved warning policies"><table><thead><tr><th scope="col">Reference</th><th scope="col">System</th><th scope="col">Warnings</th><th scope="col">Events</th><th scope="col">Accuracy</th><th scope="col">Balanced acc.</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">F2</th><th scope="col">AP</th><th scope="col">ROC-AUC</th><th scope="col">Brier</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">TN</th></tr></thead><tbody><tr><th scope="row">fixed</th><td>XGBoost</td><td>8264</td><td>2505</td><td>0.8999</td><td>0.6753</td><td>0.1324</td><td>0.4367</td><td>0.2032</td><td>0.2992</td><td>0.1572</td><td>0.8492</td><td>0.0274</td><td>1094</td><td>7170</td><td>1411</td><td>76050</td></tr><tr><th scope="row">fixed</th><td>climatology</td><td>8264</td><td>2505</td><td>0.8849</td><td>0.5433</td><td>0.0547</td><td>0.1804</td><td>0.0839</td><td>0.1236</td><td>0.0473</td><td>0.5561</td><td>0.0290</td><td>452</td><td>7812</td><td>2053</td><td>75408</td></tr><tr><th scope="row">fixed</th><td>persistence</td><td>8264</td><td>2505</td><td>0.8838</td><td>0.5332</td><td>0.0488</td><td>0.1609</td><td>0.0748</td><td>0.1102</td><td>0.0393</td><td>0.5445</td><td>0.0515</td><td>403</td><td>7861</td><td>2102</td><td>75359</td></tr><tr><th scope="row">rolling</th><td>XGBoost</td><td>7249</td><td>741</td><td>0.9116</td><td>0.5989</td><td>0.0287</td><td>0.2807</td><td>0.0521</td><td>0.1018</td><td>0.0340</td><td>0.7920</td><td>0.0105</td><td>208</td><td>7041</td><td>533</td><td>77943</td></tr><tr><th scope="row">rolling</th><td>climatology</td><td>7249</td><td>741</td><td>0.9083</td><td>0.5002</td><td>0.0087</td><td>0.0850</td><td>0.0158</td><td>0.0308</td><td>0.0104</td><td>0.4779</td><td>0.0108</td><td>63</td><td>7186</td><td>678</td><td>77798</td></tr><tr><th scope="row">rolling</th><td>persistence</td><td>7249</td><td>741</td><td>0.9087</td><td>0.5118</td><td>0.0110</td><td>0.1080</td><td>0.0200</td><td>0.0392</td><td>0.0099</td><td>0.5163</td><td>0.0174</td><td>80</td><td>7169</td><td>661</td><td>77815</td></tr></tbody></table></div>
-<h3>Same observed labels and alert budget</h3>
-<p>Each system receives 8,559 retrospective alerts, the top 10% per lead rounded down. On fixed labels, fixed had higher AP (0.1572 vs 0.1246). On rolling labels, rolling had higher AP (0.0340 vs 0.0300). Cross-label Brier scores describe discrepancies against an event the model was not calibrated to predict.</p>
-<details class="observations"><summary>Fixed event definition · 2,505 events</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Equal budget, fixed labels"><table><thead><tr><th scope="col">Reference</th><th scope="col">System</th><th scope="col">Warnings</th><th scope="col">Events</th><th scope="col">Accuracy</th><th scope="col">Balanced acc.</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">F2</th><th scope="col">AP</th><th scope="col">ROC-AUC</th><th scope="col">Brier</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">TN</th></tr></thead><tbody><tr><th scope="row">fixed</th><td>XGBoost</td><td>8559</td><td>2505</td><td>0.8974</td><td>0.6817</td><td>0.1325</td><td>0.4527</td><td>0.2050</td><td>0.3052</td><td>0.1572</td><td>0.8492</td><td>0.0274</td><td>1134</td><td>7425</td><td>1371</td><td>75795</td></tr><tr><th scope="row">fixed</th><td>climatology</td><td>8559</td><td>2505</td><td>0.8826</td><td>0.5514</td><td>0.0584</td><td>0.1996</td><td>0.0904</td><td>0.1346</td><td>0.0473</td><td>0.5561</td><td>0.0290</td><td>500</td><td>8059</td><td>2005</td><td>75161</td></tr><tr><th scope="row">fixed</th><td>persistence</td><td>8559</td><td>2505</td><td>0.8808</td><td>0.5351</td><td>0.0492</td><td>0.1681</td><td>0.0761</td><td>0.1133</td><td>0.0393</td><td>0.5445</td><td>0.0515</td><td>421</td><td>8138</td><td>2084</td><td>75082</td></tr><tr><th scope="row">rolling</th><td>XGBoost</td><td>8559</td><td>2505</td><td>0.8950</td><td>0.6610</td><td>0.1207</td><td>0.4124</td><td>0.1867</td><td>0.2780</td><td>0.1246</td><td>0.8247</td><td>0.0272</td><td>1033</td><td>7526</td><td>1472</td><td>75694</td></tr><tr><th scope="row">rolling</th><td>climatology</td><td>8559</td><td>2505</td><td>0.8841</td><td>0.5650</td><td>0.0661</td><td>0.2259</td><td>0.1023</td><td>0.1523</td><td>0.0502</td><td>0.5991</td><td>0.0288</td><td>566</td><td>7993</td><td>1939</td><td>75227</td></tr><tr><th scope="row">rolling</th><td>persistence</td><td>8559</td><td>2505</td><td>0.8770</td><td>0.5020</td><td>0.0304</td><td>0.1038</td><td>0.0470</td><td>0.0700</td><td>0.0326</td><td>0.5147</td><td>0.0365</td><td>260</td><td>8299</td><td>2245</td><td>74921</td></tr></tbody></table></div></details>
-<details class="observations"><summary>Rolling event definition · 741 events</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Equal budget, rolling labels"><table><thead><tr><th scope="col">Reference</th><th scope="col">System</th><th scope="col">Warnings</th><th scope="col">Events</th><th scope="col">Accuracy</th><th scope="col">Balanced acc.</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">F2</th><th scope="col">AP</th><th scope="col">ROC-AUC</th><th scope="col">Brier</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">TN</th></tr></thead><tbody><tr><th scope="row">fixed</th><td>XGBoost</td><td>8559</td><td>741</td><td>0.8967</td><td>0.6014</td><td>0.0261</td><td>0.3009</td><td>0.0480</td><td>0.0968</td><td>0.0300</td><td>0.7875</td><td>0.0138</td><td>223</td><td>8336</td><td>518</td><td>76648</td></tr><tr><th scope="row">fixed</th><td>climatology</td><td>8559</td><td>741</td><td>0.8939</td><td>0.5184</td><td>0.0118</td><td>0.1363</td><td>0.0217</td><td>0.0438</td><td>0.0163</td><td>0.5232</td><td>0.0106</td><td>101</td><td>8458</td><td>640</td><td>76526</td></tr><tr><th scope="row">fixed</th><td>persistence</td><td>8559</td><td>741</td><td>0.8937</td><td>0.5129</td><td>0.0109</td><td>0.1255</td><td>0.0200</td><td>0.0404</td><td>0.0094</td><td>0.5187</td><td>0.0365</td><td>93</td><td>8466</td><td>648</td><td>76518</td></tr><tr><th scope="row">rolling</th><td>XGBoost</td><td>8559</td><td>741</td><td>0.8979</td><td>0.6355</td><td>0.0319</td><td>0.3684</td><td>0.0587</td><td>0.1185</td><td>0.0340</td><td>0.7920</td><td>0.0105</td><td>273</td><td>8286</td><td>468</td><td>76698</td></tr><tr><th scope="row">rolling</th><td>climatology</td><td>8559</td><td>741</td><td>0.8935</td><td>0.5068</td><td>0.0098</td><td>0.1134</td><td>0.0181</td><td>0.0364</td><td>0.0104</td><td>0.4779</td><td>0.0108</td><td>84</td><td>8475</td><td>657</td><td>76509</td></tr><tr><th scope="row">rolling</th><td>persistence</td><td>8559</td><td>741</td><td>0.8934</td><td>0.5061</td><td>0.0097</td><td>0.1120</td><td>0.0178</td><td>0.0360</td><td>0.0099</td><td>0.5163</td><td>0.0174</td><td>83</td><td>8476</td><td>658</td><td>76508</td></tr></tbody></table></div></details>
-<details class="observations"><summary>Complete 30-day cohort · 81,810 pairs</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Complete 30-day cohort"><table><thead><tr><th scope="col">Model reference</th><th scope="col">Observed label</th><th scope="col">Warnings</th><th scope="col">Events</th><th scope="col">Accuracy</th><th scope="col">Balanced acc.</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">F2</th><th scope="col">AP</th><th scope="col">ROC-AUC</th><th scope="col">Brier</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">FN</th><th scope="col">TN</th></tr></thead><tbody><tr><th scope="row">fixed</th><td>fixed</td><td>8011</td><td>2359</td><td>0.8987</td><td>0.6772</td><td>0.1302</td><td>0.4421</td><td>0.2012</td><td>0.2989</td><td>0.1576</td><td>0.8499</td><td>0.0270</td><td>1043</td><td>6968</td><td>1316</td><td>72483</td></tr><tr><th scope="row">fixed</th><td>rolling</td><td>8011</td><td>741</td><td>0.8983</td><td>0.5977</td><td>0.0270</td><td>0.2915</td><td>0.0494</td><td>0.0984</td><td>0.0321</td><td>0.7853</td><td>0.0140</td><td>216</td><td>7795</td><td>525</td><td>73274</td></tr><tr><th scope="row">rolling</th><td>fixed</td><td>7207</td><td>2359</td><td>0.9041</td><td>0.6423</td><td>0.1193</td><td>0.3646</td><td>0.1798</td><td>0.2584</td><td>0.1263</td><td>0.8273</td><td>0.0268</td><td>860</td><td>6347</td><td>1499</td><td>73104</td></tr><tr><th scope="row">rolling</th><td>rolling</td><td>7207</td><td>741</td><td>0.9079</td><td>0.5972</td><td>0.0289</td><td>0.2807</td><td>0.0523</td><td>0.1023</td><td>0.0346</td><td>0.7891</td><td>0.0109</td><td>208</td><td>6999</td><td>533</td><td>74070</td></tr></tbody></table></div></details>
-<p><a href="evidence/horizons_fixed_labels.png">Fixed-label metrics by lead</a> · <a href="evidence/horizons_rolling_labels.png">Rolling-label metrics by lead</a> · <a href="evidence/city_month_season.png">City, month and season comparisons</a></p>
-<p><a href="evidence/FINAL_MODEL_PERFORMANCE_REPORT.md">Final performance report</a> · <a href="evidence/archived_policy_metrics.csv">Saved-policy metrics CSV</a> · <a href="evidence/equal_budget_metrics.csv">Equal-budget metrics CSV</a> · <a href="evidence/complete_30_day_cohort_metrics.csv">Complete-cohort metrics CSV</a></p>
-</section>
-
-<section id="about" class="chapter" aria-labelledby="about-title">
-<h2 id="about-title">About and limitations</h2>
-<div class="context-grid">
-<article class="card"><h3>What the probability means</h3><p>Each daily probability estimates the chance of both conditions on the target date: maximum temperature at or above the local monthly 90th percentile and trailing 30-day rainfall at or below the local monthly 25th percentile. A warning is issued when the probability reaches the saved cutoff for that forecast lead. The issue vintage sets the reference. The two references can label the same day differently. Daily probabilities cannot be added to estimate the chance of an event over several days.</p></article>
-<article class="card"><h3>A seasonal indicator</h3><p>A winter day can meet the local thresholds. Trace rain can disqualify a hot day when the dry cutoff is zero. In Aleppo, 29 and 30 July met both heat cutoffs, but 0.32 mm of trailing rainfall exceeded both dry cutoffs. Surface soil wetness is a model input. Validating agricultural drought would require evidence such as root-zone moisture or crop impacts.</p></article>
-<article class="card"><h3>Forecast timing and outcomes</h3><p>The outlook shows a frozen issue. A date arriving in Syria does not make an outcome available. In the 2026 replay, the issue date is the observation cutoff. Historical first-publication times are unknown. The report tested assumed NASA POWER delays of two and three days, and both changed Aleppo warnings. With zero observed events on the shared targets, those cases cannot estimate a change in recall.</p><p><a href="evidence/aleppo_assumed_delay_comparison.csv">Assumed-delay results</a></p></article>
-<article class="card"><h3>Research scope</h3><p>NASA POWER provides gridded observations. The forecasts have no independent operational validation or live alert delivery. Saved calibration runs logged numerical backend warnings and an ignored solver option. The earlier 2021–2022 evaluation used previously examined rows. The separate 20-year exploratory comparison supplies no dashboard candidate.</p></article>
-</div>
-<details class="observations"><summary>Earlier 2021–2022 development evaluation</summary>      <div class="performance-panel">
-        <h3>Matched climate-reference experiment</h3>
-        <p class="subtle">2021–2022 development evaluation. Means across 30 leads, with 630 retrospective alerts per lead and identical evaluation rows. The fixed row below is the experiment's shared-cohort fit. The dashboard default uses the original published fixed fit.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Matched performance table">
-          <table><thead><tr><th>Experiment fit</th><th>Own-label AP</th><th>Common fixed-label AP</th><th>Common ROC-AUC</th><th>Own-label Brier</th><th>Winter recall*</th></tr></thead><tbody>
-            <tr><th>Fixed 2000–2005</th><td>0.239</td><td>0.239</td><td>0.752</td><td>0.085</td><td>0.241</td></tr>
-            <tr><th>Rolling 10 years</th><td>0.183</td><td>0.211</td><td>0.722</td><td>0.071</td><td>0.217</td></tr>
-          </tbody></table>
-        </div>
-        <p class="subtle">*Each model's own winter labels, separately ranking winter dates at the same 10% alert budget. Event prevalence influences both AP and Brier. These retrospective workloads are not a forecast-time cap.</p>
-        <p class="subtle">The published fixed fit reproduced 270 archived forecast probabilities and warning decisions. The rolling candidate matched 30 archived Aleppo forecast probabilities and warning decisions and 270 development scores across all nine cities.</p>
+      <p class="muted" id="weather-note" aria-live="polite"></p>
+      <p class="muted" data-copy="regional">NASA POWER provides regional gridded estimates. Conditions measured on a farm may differ.</p>
+      <div class="weather-grid" id="weather-essentials"></div>
+      <details class="panel observations" id="advanced">
+        <summary data-copy="advanced">Advanced indicators</summary>
+        <div class="weather-grid" id="weather-advanced"></div>
+      </details>
+      <details class="panel observations">
+        <summary data-copy="values">Daily values and data coverage</summary>
+        <p class="muted weather-source" id="coverage-note" data-copy="coverageNote">Dates use NASA POWER local solar time. The December 2 archive supplies temperature, rainfall, surface wetness, and humidity. A separate NASA POWER retrieval supplies the other inputs. Each series retains its own gaps.</p>
+        <div id="coverage-table" class="table-wrap" tabindex="0" role="region" aria-label="Coverage by indicator" data-label="coverage"></div>
+        <div id="obs-table" class="table-wrap" tabindex="0" role="region" aria-label="Daily values and data coverage" data-label="values"></div>
+        <p class="muted weather-source"><a id="weather-source" data-copy="sourceLink">Original city request</a> · <a id="supplement-source" data-copy="supplementLink">Supplemental city request</a> · <a href="https://power.larc.nasa.gov/docs/methodology/data/sources_hydrology/" data-copy="soilGuide">NASA POWER units and soil wetness</a> · <a href="https://www.fao.org/4/X0490e/x0490e08.htm" data-copy="fao">FAO-56 method</a></p>
+      </details>
+    </section>
+    <section id="insights" class="section" aria-labelledby="insights-title">
+      <div class="section-head">
+        <h2 id="insights-title" data-copy="insights">Agricultural Insights</h2>
       </div>
-</details></section>
+      <p class="muted" id="insights-note"></p>
+      <div class="weather-grid insights-grid" id="insight-cards"></div>
+    </section>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title" data-copy="about">About</h2>
+      <div class="about-grid">
+        <article class="panel"><h3 data-copy="meaningTitle">What the model estimates</h3><p id="meaning" data-copy="meaning">A hot-and-dry day meets both local monthly thresholds from the fixed 2000–2005 climate reference. Maximum temperature reaches at least the 90th percentile and trailing 30-day rainfall is at or below the 25th percentile. A model warning marks a probability that reaches its saved cutoff for that forecast day.</p></article>
+        <article class="panel"><h3 data-copy="limitsTitle">Data and limitations</h3><p id="limits" data-copy="limits">This research replay uses gridded NASA POWER observations. Its issue date is the observation cutoff, and historical publication times are unknown. The forecast has no independent operational validation or live alert delivery. It estimates seasonal heat and dryness. Agricultural drought requires separate evidence.</p>
+          <p><a href="mvp-archive.html" data-copy="previous">Previous website snapshot</a></p>
+          <a href="research-archive.html" data-copy="research">Research archive and evidence (English)</a>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer><div class="shell"><strong>Syria DryHeat Forecast</strong><span>Research prototype · Archived weather snapshot</span></div></footer>
+  <footer><div class="shell"><b>Syria DryHeat</b><span id="footer-status" data-copy="footer">Research prototype · Archived snapshot</span></div></footer>
 </body>
 </html>
